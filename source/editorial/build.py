@@ -23,7 +23,7 @@ def asset(name):
     open(os.path.join(ROOT, 'assets', out), 'wb').write(data)
     return '/assets/' + out
 CSS = asset('site.css'); JS = asset('site.js'); FLAG = asset('flag.js')
-CUBE = asset('cube-gl.js'), asset('cube.js')   # home page only; cube.js falls back to the CSS cube without WebGL
+CUBE = asset('cube-gl.js'), asset('cube.js'), asset('warp-text.js')   # home page only; cube.js falls back to the CSS cube without WebGL
 
 # ---------- original FAQ / process copy ----------
 def pairs(f):

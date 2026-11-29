@@ -86,10 +86,11 @@
     ready = true;
   }
 
+  /* before the canvas is attached its box is 0x0 and the maths gives NaN, which blanks the layer for good */
   function uvOf(e) { var b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, 1 - (e.clientY - b.top) / b.height]; }
-  h1.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var p = uvOf(e); ptr.tx = p[0]; ptr.ty = p[1]; ptr.on = true; });
+  h1.addEventListener('pointermove', function (e) { if (!ready || e.pointerType === 'touch') return; var p = uvOf(e); ptr.tx = p[0]; ptr.ty = p[1]; ptr.on = true; });
   h1.addEventListener('pointerleave', function () { ptr.on = false; });
-  h1.addEventListener('pointerdown', function (e) { var p = uvOf(e), o = slot * 4; slot = (slot + 1) % 4; clicks[o] = p[0]; clicks[o + 1] = p[1]; clicks[o + 2] = 0; clicks[o + 3] = 1; });
+  h1.addEventListener('pointerdown', function (e) { if (!ready) return; var p = uvOf(e), o = slot * 4; slot = (slot + 1) % 4; clicks[o] = p[0]; clicks[o + 1] = p[1]; clicks[o + 2] = 0; clicks[o + 3] = 1; });
 
   function loop(now) {
     raf = 0; if (lost) return;

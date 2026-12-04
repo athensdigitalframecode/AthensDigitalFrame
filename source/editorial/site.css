@@ -440,10 +440,16 @@ main>.sec:nth-of-type(even)::before{background:radial-gradient(46% 52% at 6% 0%,
 .plan dt{font:600 11px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .plan dd{margin:0;font-size:var(--fs-0);font-variant-numeric:tabular-nums}.plan dd b{font:500 18px/1.3 var(--display);color:var(--cream)}
 .plan dd .big{font-size:clamp(26px,2.4vw,34px)}.plan dd .s{display:block;margin-top:6px;color:var(--muted)}
-.plan dd .tag2{margin-left:6px}.plan .ft{margin:0}
+.plan dd .tag2{margin-left:6px}.plan .tag2{line-height:1.35;padding-block:3px}.plan .ft{margin:0}
 .plan .opts{list-style:none;margin:0;padding:0}.plan .opts li{padding:12px 0;border-bottom:1px dashed var(--line)}.plan .opts li:first-child{padding-top:2px}
-.plan .opts .on{display:block;margin-top:4px;font-weight:600;color:var(--cream);overflow-wrap:anywhere}.plan .opts .s{margin-top:2px}.plan dd .note{margin-top:12px;font-size:12.5px;line-height:1.55}
-@media(min-width:1000px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plan dd .on{display:block;margin-top:4px;font-weight:600;color:var(--cream);overflow-wrap:anywhere}.plan .opts .s{margin-top:2px}
+.plan .who .adv{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.plan .who .adv .tag2{margin:0;white-space:normal}
+.plan dd .sub{display:block;margin-bottom:6px;font:600 10.5px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.plan dd .sub.inc{margin-top:16px}.plan dd .note{display:block}
+.plan dd .pnote{display:block;margin-top:14px;padding:12px 14px;border-left:2px solid var(--gold);background:rgba(245,241,232,.035);color:var(--muted);line-height:1.55}.plan dd .pnote .sub{color:var(--gold)}
+.plan .ft.sm li{padding:7px 0;line-height:1.45}
+.plan.xtra{margin-top:var(--s5)}.plan.xtra h3{font-size:var(--fs-2)}
+@media(min-width:1000px){.plan.xtra{grid-template-rows:none;gap:0}.plan.xtra dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s5)}.plan.xtra dl>div{margin-top:var(--s4);border-top:1px solid var(--line);border-bottom:0}}
+@media(min-width:1000px){.plans{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}
  .plan{grid-row:span 7;grid-template-rows:subgrid;gap:0}.plan .who{margin-top:10px}
  .plan dl{display:contents}.plan dl>div:first-child{margin-top:var(--s4);border-top:1px solid var(--line)}}
 /* studio (merged why + about): text,quote and facts left,numbered points right */

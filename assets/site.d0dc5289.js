@@ -77,6 +77,15 @@ var ids=Object.keys(map);if(!ids.length)return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.removeAttribute('aria-current')});if(map[e.target.id])map[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-45% 0px -50% 0px'});
 [].forEach.call(d.querySelectorAll('section[id]'),function(x){io.observe(x)});   /* sections without a nav link (FAQ) clear the mark */
 addEventListener('scroll',function(){if((pageYOffset||0)<200)links.forEach(function(a){a.removeAttribute('aria-current')})},{passive:true})})();
+/* dock + tilt (mouse only, motion allowed): nav links swell by distance from the cursor; project previews tilt toward it */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ var nv=d.querySelector('.nav'),na=nv?[].slice.call(nv.querySelectorAll('a')):[];
+ if(nv){nv.addEventListener('pointermove',function(e){na.forEach(function(a){var r=a.getBoundingClientRect(),k=Math.max(0,1-Math.abs(e.clientX-r.left-r.width/2)/140);a.style.setProperty('--dk',(1+.2*k*k).toFixed(3))})},{passive:true});
+  nv.addEventListener('pointerleave',function(){na.forEach(function(a){a.style.removeProperty('--dk')})})}
+ [].forEach.call(d.querySelectorAll('.work .pv'),function(p){
+  p.addEventListener('pointermove',function(e){var r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   p.classList.add('tilt');p.style.setProperty('--tx',x.toFixed(3));p.style.setProperty('--ty',(-y).toFixed(3));p.style.setProperty('--ta',(Math.hypot(x,y)*8.5).toFixed(2)+'deg')},{passive:true});   /* corner = 6deg */
+  p.addEventListener('pointerleave',function(){p.classList.remove('tilt');p.style.setProperty('--ta','0deg')})})}
 /* FAQ group filter (without JS every group shows) */
 var fb=[].slice.call(d.querySelectorAll('.fq-tabs button')),fc=[].slice.call(d.querySelectorAll('.fcat'));
 fb.forEach(function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-cat');fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});fc.forEach(function(g){g.hidden=c!=='all'&&g.getAttribute('data-cat')!==c})})});

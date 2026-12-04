@@ -477,13 +477,19 @@ main>.sec:nth-of-type(even)::before{background:radial-gradient(46% 52% at 6% 0%,
    pointer devices only (touch gets the plain tap state), keyboard focus gets the same treatment */
 .nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent);transform:scaleX(0);transition:transform .5s var(--ease);pointer-events:none}
 @media(hover:hover) and (pointer:fine){
- .nav a{transition:color .35s var(--ease),background-color .4s var(--ease),box-shadow .5s var(--ease),transform .5s var(--ease)}
+ .nav a{transition:color .35s var(--ease),background-color .4s var(--ease),box-shadow .5s var(--ease),transform .5s var(--ease),scale .3s var(--ease),translate .3s var(--ease)}
  .nav a:hover{color:var(--cream);background-color:rgba(201,169,110,.07);box-shadow:0 8px 22px -14px rgba(201,169,110,.55);transform:translateY(-1px) scale(1.02)}
  .nav a:hover::after{transform:scaleX(1)}
 }
 .nav a:focus-visible{background-color:rgba(201,169,110,.07)}.nav a:focus-visible::after{transform:scaleX(1)}
 .nav a:active{background-color:rgba(201,169,110,.12)}
 @media(prefers-reduced-motion:reduce){.nav a:hover{transform:none}}
+/* dock: links swell and lift by distance from the cursor (site.js sets --dk 1..1.2); project previews tilt toward the mouse (--tx/--ty, max 6deg).
+   Individual scale/rotate so the hover and reveal transforms stay untouched; mouse only, never under reduced motion */
+.nav a{scale:var(--dk,1);translate:0 calc((var(--dk,1) - 1) * -12px);transform-origin:50% 70%}
+.work{perspective:1400px}
+.js .work .pv.rv{rotate:var(--ty,0) var(--tx,0) 0 var(--ta,0deg);transition:opacity .6s var(--ease),transform .6s var(--ease),rotate .7s var(--ease)}
+.js .work .pv.rv.tilt{transition:opacity .6s var(--ease),transform .6s var(--ease),rotate .12s linear}
 /* page-load entrance: header fades in, hero copy rises in order, then the cube settles into place (opacity on the header only:
    a transform there would break the fixed mobile sheet inside it) */
 @keyframes hdin{from{opacity:0}}

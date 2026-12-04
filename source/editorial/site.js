@@ -85,7 +85,18 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
  [].forEach.call(d.querySelectorAll('.work .pv'),function(p){
   p.addEventListener('pointermove',function(e){var r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
    p.classList.add('tilt');p.style.setProperty('--tx',x.toFixed(3));p.style.setProperty('--ty',(-y).toFixed(3));p.style.setProperty('--ta',(Math.hypot(x,y)*8.5).toFixed(2)+'deg')},{passive:true});   /* corner = 6deg */
-  p.addEventListener('pointerleave',function(){p.classList.remove('tilt');p.style.setProperty('--ta','0deg')})})}
+  p.addEventListener('pointerleave',function(){p.classList.remove('tilt');p.style.setProperty('--ta','0deg')})})
+ /* the same dock on every other button: each swells by its distance to the cursor (eased per frame), at most ~16px wider so wide buttons stay put */
+ var bs=[].slice.call(d.querySelectorAll('.btn,button,[role=tab],.lang')).filter(function(b){return !b.closest('.nav,.nq,.sheet')}),cx=-1e4,cy=-1e4,run=false;
+ bs.forEach(function(b){b.dk=1});
+ function dock(){run=false;bs.forEach(function(b){var r=b.getBoundingClientRect(),t=1;
+  if(r.width&&r.bottom>0&&r.top<innerHeight){var dx=Math.max(r.left-cx,0,cx-r.right),dy=Math.max(r.top-cy,0,cy-r.bottom),k=Math.max(0,1-Math.hypot(dx,dy)/110);t=1+k*k*Math.min(.15,16/r.width)}
+  var n=b.dk+(t-b.dk)*.22;if(Math.abs(t-n)<.0005)n=t;if(n!==b.dk){b.dk=n;b.style.setProperty('--dk',n.toFixed(4))}if(n!==t)run=true});
+  if(run)requestAnimationFrame(dock)}
+ function kick(){if(!run){run=true;requestAnimationFrame(dock)}}
+ addEventListener('pointermove',function(e){cx=e.clientX;cy=e.clientY;kick()},{passive:true});
+ addEventListener('scroll',kick,{passive:true});
+ d.documentElement.addEventListener('pointerleave',function(){cx=cy=-1e4;kick()})}
 /* FAQ group filter (without JS every group shows) */
 var fb=[].slice.call(d.querySelectorAll('.fq-tabs button')),fc=[].slice.call(d.querySelectorAll('.fcat'));
 fb.forEach(function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-cat');fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});fc.forEach(function(g){g.hidden=c!=='all'&&g.getAttribute('data-cat')!==c})})});

@@ -486,6 +486,7 @@ main>.sec:nth-of-type(even)::before{background:radial-gradient(46% 52% at 6% 0%,
 @media(prefers-reduced-motion:reduce){.nav a:hover{transform:none}}
 /* dock: links swell and lift by distance from the cursor (site.js sets --dk 1..1.2); project previews tilt toward the mouse (--tx/--ty, max 6deg).
    Individual scale/rotate so the hover and reveal transforms stay untouched; mouse only, never under reduced motion */
+.btn,button,[role=tab],.lang{scale:var(--dk,1)}
 .nav a{scale:var(--dk,1);translate:0 calc((var(--dk,1) - 1) * -12px);transform-origin:50% 70%}
 .work{perspective:1400px}
 .js .work .pv.rv{rotate:var(--ty,0) var(--tx,0) 0 var(--ta,0deg);transition:opacity .6s var(--ease),transform .6s var(--ease),rotate .7s var(--ease)}

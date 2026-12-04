@@ -501,6 +501,7 @@ class Page:
         Every figure and note is copied from the previous services and pricing blocks; change prices only with the owner."""
         t = s.t
         req = lambda x: f'<span class="tag2 req">{x}</span>'
+        once = f'<span class="tag2 opt">{t("Εφάπαξ", "One-time")}</span>'
         ft = lambda *xs: '<ul class="ft">' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
         rows = [t('Εφάπαξ', 'One-time'), t('Επαναλαμβανόμενο', 'Recurring'), t('Περιλαμβάνει', 'Included'), t('Προαιρετικά', 'Optional'), t('Πρώτο έτος', 'First year')]
         P = [
@@ -511,11 +512,15 @@ class Page:
               f'<b>20€ / {t("μήνα", "month")}</b> {t("συντήρηση", "maintenance")}<span class="s">{t("Ενημερώσεις, backups, ασφάλεια και μικρές αλλαγές σε κείμενα και φωτογραφίες.", "Updates, backups, security and small changes to text and photos.")}</span>',
               f'<b class="big">350€</b><span class="s">{t("300€ + 50€, πριν από την προαιρετική συντήρηση.", "€300 + €50, before optional maintenance.")}</span>']),
             ('E-commerce', t('Για καταστήματα και δημιουργούς που θέλουν να πουλήσουν online χωρίς μεγάλο αρχικό κόστος.', 'For shops and creators who want to sell online without a large upfront cost.'),
-             [f'<b>200–300€</b> {t("εγκατάσταση", "setup")}',
+             [f'<b>300€</b> {t("εγκατάσταση", "setup")}',
               f'<b>30–50€ / {t("μήνα", "month")}</b> {t("συνδρομή", "subscription")} {req(t("Υποχρεωτικό · 12 μήνες", "Required · 12 months"))}<span class="s">{t("Cloud hosting, εβδομαδιαίες ενημερώσεις, καθημερινά backups, βιβλιοθήκη βίντεο.", "Cloud hosting, weekly updates, daily backups, video library.")}</span>',
               ft(t('Πληρωμές με Viva Wallet ή Stripe', 'Payments with Viva Wallet or Stripe'), t('Αντικαταβολή και σταθερό κόστος αποστολής', 'Cash on delivery and flat-rate shipping'), t('Έως 5 προϊόντα-δείγμα στην εγκατάσταση', 'Up to 5 sample products at setup')),
-              '<b>150€</b> Skroutz / BestPrice<br><b>120€</b> BOX NOW',
-              f'<b class="big">560–900€</b><span class="s">{t("200–300€ + 12 × 30–50€, πριν από τα προαιρετικά.", "€200–300 + 12 × €30–50, before optional extras.")}</span>']),
+              '<ul class="opts">' + ''.join(f'<li><span class="op"><b>{p}</b>{once}</span><span class="on">{n}</span><span class="s">{d}</span></li>' for p, n, d in (
+                  ('150€', 'Advanced SEO', t('Εξειδικευμένη βελτιστοποίηση προϊόντων και κατηγοριών για καλύτερη οργανική προβολή στις μηχανές αναζήτησης.', 'Specialised optimisation of products and categories for better organic visibility in search engines.')),
+                  (t('Από 100€', 'From 100€'), 'Professional Product Catalog', t('Επαγγελματική καταχώρηση επιπλέον προϊόντων, δημιουργία περιγραφών, επεξεργασία φωτογραφιών και οργάνωση καταλόγου.', 'Professional listing of additional products, description writing, photo editing and catalogue organisation.')),
+                  (t('Από 150€', 'From 150€'), 'Custom Features &amp; Design', t('Εξατομικευμένες λειτουργίες, διαδραστικά στοιχεία και προηγμένες σχεδιαστικές λύσεις σύμφωνα με τις ανάγκες της επιχείρησής σας.', 'Tailored features, interactive elements and advanced design solutions built around your business needs.')))) + '</ul>'
+              + f'<span class="s note">{t("Οι προαιρετικές υπηρεσίες χρεώνονται εφάπαξ. Η τελική τιμή εξαρτάται από τον όγκο και την πολυπλοκότητα των εργασιών. Τυχόν χρεώσεις τρίτων παρόχων δεν περιλαμβάνονται.", "Optional services are charged once. The final price depends on the volume and complexity of the work. Any third-party provider fees are not included.")}</span>',
+              f'<b class="big">660–900€</b><span class="s">{t("300€ + 12 × 30–50€, πριν από τα προαιρετικά.", "€300 + 12 × €30–50, before optional extras.")}</span>']),
             (t('Custom λύσεις', 'Custom website solutions'), t('Πιο σύνθετες ιστοσελίδες, πέρα από τις 3 σελίδες του βασικού πακέτου.', 'More complex websites, beyond the 3 pages of the basic package.'),
              [f'<b>{t("Με προσφορά", "Quoted")}</b>', '—',
               ft(t('Τιμή ανάλογα με την πολυπλοκότητα', 'Priced by complexity'), t('Ξεκάθαρη προσφορά πριν ξεκινήσουμε', 'A clear quote before we start')),
@@ -684,7 +689,7 @@ class Page:
         ld = {"@context": "https://schema.org", "@type": "WebPage", "name": t('Τιμές | Athens Digital Frame', 'Pricing | Athens Digital Frame'), "url": SITE + s.prices(), "inLanguage": s.l,
               "isPartOf": {"@id": SITE + "/#org"}}
         out = s.head(t('Τιμές ιστοσελίδων & e-shop | Athens Digital Frame', 'Website & e-shop pricing | Athens Digital Frame'),
-                     t('Ιστοσελίδα 300€ για έως 3 σελίδες, hosting & domain 50€/έτος. E-shop με εγκατάσταση 200–300€ και συνδρομή 30–50€/μήνα. Χωρίς ΦΠΑ.', 'Website €300 for up to 3 pages, hosting & domain €50/year. E-shop with €200–300 setup and €30–50/month subscription. No VAT.'),
+                     t('Ιστοσελίδα 300€ για έως 3 σελίδες, hosting & domain 50€/έτος. E-shop με εγκατάσταση 300€ και συνδρομή 30–50€/μήνα. Χωρίς ΦΠΑ.', 'Website €300 for up to 3 pages, hosting & domain €50/year. E-shop with €300 setup and €30–50/month subscription. No VAT.'),
                      '/prices.html', '/en/prices.html', 'og-v5.jpg' if s.l == 'el' else 'og-en-v3.jpg', ld)
         out += s.header('prices')
         out += f'''<section class="phero dark"><div class="wrap"><p class="eyebrow">{t('Τιμές','Pricing')}</p><h1 class="h1" style="max-width:14ch;font-size:clamp(38px,5vw+14px,76px)">{t('Ξεκάθαρες τιμές, <em>τίποτα κρυφό.</em>','Clear prices, <em>nothing hidden.</em>')}</h1>

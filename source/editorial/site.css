@@ -441,6 +441,8 @@ main>.sec:nth-of-type(even)::before{background:radial-gradient(46% 52% at 6% 0%,
 .plan dd{margin:0;font-size:var(--fs-0);font-variant-numeric:tabular-nums}.plan dd b{font:500 18px/1.3 var(--display);color:var(--cream)}
 .plan dd .big{font-size:clamp(26px,2.4vw,34px)}.plan dd .s{display:block;margin-top:6px;color:var(--muted)}
 .plan dd .tag2{margin-left:6px}.plan .ft{margin:0}
+.plan .opts{list-style:none;margin:0;padding:0}.plan .opts li{padding:12px 0;border-bottom:1px dashed var(--line)}.plan .opts li:first-child{padding-top:2px}
+.plan .opts .on{display:block;margin-top:4px;font-weight:600;color:var(--cream);overflow-wrap:anywhere}.plan .opts .s{margin-top:2px}.plan dd .note{margin-top:12px;font-size:12.5px;line-height:1.55}
 @media(min-width:1000px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}
  .plan{grid-row:span 7;grid-template-rows:subgrid;gap:0}.plan .who{margin-top:10px}
  .plan dl{display:contents}.plan dl>div:first-child{margin-top:var(--s4);border-top:1px solid var(--line)}}

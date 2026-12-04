@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 LEG = os.path.join(HERE, '..', 'legacy')
 SITE = 'https://athensdigitalframe.vercel.app'
-WA, MAIL = '306981862732', 'athens.digitalframe@gmail.com'
+MAIL = 'athens.digitalframe@gmail.com'
 IG = 'https://www.instagram.com/athens.digitalframe/'; DM = 'https://ig.me/m/athens.digitalframe'
 
 def esc(s): return html.escape(s, quote=True)
@@ -361,7 +361,7 @@ class Page:
 <div><h4>{t('Πλοήγηση','Navigate')}</h4><ul><li><a href="{s.pre}/industries.html">{t('Κλάδοι','Industries')}</a></li><li><a href="{H('#projects')}">Projects</a></li><li><a href="{H('#process')}">{t('Διαδικασία','Process')}</a></li><li><a href="{s.prices()}">{t('Τιμές','Pricing')}</a></li><li><a href="{H('#about')}">{t('Το στούντιο','About')}</a></li><li><a href="{H('#faq')}">FAQ</a></li></ul></div>
 <div><h4>{t('Υπηρεσίες','Services')}</h4><ul><li><a href="{H('#pricing')}">{t('Ιστοσελίδες επιχειρήσεων','Business websites')}</a></li><li><a href="{H('#pricing')}">E-shops</a></li><li><a href="{H('#pricing')}">{t('Custom λύσεις','Custom solutions')}</a></li></ul>
 <h4 style="margin-top:28px">{t('Νομικά','Legal')}</h4><ul><li><a href="{s.pre}/privacy.html">{t('Πολιτική απορρήτου','Privacy policy')}</a></li><li><span class="soon" title="{t('Δεν έχει δημοσιευτεί ακόμα','Not published yet')}">{t('Όροι χρήσης (σύντομα)','Terms (coming soon)')}</span></li></ul></div>
-<div><h4>{t('Επικοινωνία','Contact')}</h4><ul><li><a href="{IG}" rel="noopener" target="_blank">Instagram @athens.digitalframe</a></li><li><a href="https://wa.me/{WA}" rel="noopener" target="_blank">WhatsApp +30 698 186 2732</a></li><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul></div>
+<div><h4>{t('Επικοινωνία','Contact')}</h4><ul><li><a href="{IG}" rel="noopener" target="_blank">Instagram @athens.digitalframe</a></li><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul></div>
 </div><p class="ft-mark rv" aria-hidden="true" translate="no">Athens Digital Frame</p><div class="base"><span>© <span id="yr">2026</span> Athens Digital Frame · {t('Οι τιμές δεν υπόκεινται σε ΦΠΑ.','Prices are not subject to VAT.')}</span><span>{t('Αθήνα, Ελλάδα','Athens, Greece')}</span></div></div></footer>
 <script src="{JS}" defer></script>{scripts}
 </body></html>
@@ -377,12 +377,12 @@ class Page:
 <div class="f"><label for="lf-b">{t('Όνομα επιχείρησης','Business name')}</label><input id="lf-b" autocomplete="organization" required maxlength="80" aria-describedby="lf-b-e"><p class="err" id="lf-b-e" role="alert"></p></div></div>
 <div class="f"><label for="lf-k">{t('Κατηγορία επιχείρησης','Business category')}</label><select id="lf-k"><option value="">{t('Επίλεξε…','Choose…')}</option>{opts}</select></div>
 <fieldset class="f"><legend>{t('Προτιμώμενος τρόπος επικοινωνίας','Preferred contact method')}</legend><div class="radios">
-<label><input type="radio" name="m" value="whatsapp" checked><span>WhatsApp</span></label><label><input type="radio" name="m" value="email"><span>Email</span></label><label><input type="radio" name="m" value="phone"><span>{t('Τηλεφωνική κλήση','Phone call')}</span></label></div></fieldset>
-<div class="f"><label for="lf-c" id="lf-c-l">{t('Τηλέφωνο','Phone number')}</label><input id="lf-c" spellcheck="false" type="tel" inputmode="tel" autocomplete="tel" required maxlength="80" aria-describedby="lf-c-e"><p class="err" id="lf-c-e" role="alert"></p></div>
+<label><input type="radio" name="m" value="email" checked><span>Email</span></label><label><input type="radio" name="m" value="phone"><span>{t('Τηλεφωνική κλήση','Phone call')}</span></label></div></fieldset>
+<div class="f"><label for="lf-c" id="lf-c-l">Email</label><input id="lf-c" spellcheck="false" type="email" inputmode="email" autocomplete="email" required maxlength="80" aria-describedby="lf-c-e"><p class="err" id="lf-c-e" role="alert"></p></div>
 <div class="f"><label for="lf-d">{t('Περιγραφή project','Project description')} <span class="opt">({t('προαιρετικό','optional')})</span></label><textarea id="lf-d" maxlength="600"></textarea></div>
 <div class="status" role="status" aria-live="polite" hidden></div>
-<div class="btns"><button class="btn gold" type="submit"><span class="bl">{t('Ζήτησε δωρεάν demo','Request a free demo')}</span>{ARROW}</button><button class="btn" type="button" id="lf-mail">{t('Αποστολή με email','Send by email')} {ARROW}</button></div>
-<p class="small">{t('Δεν υπάρχει server: η φόρμα ανοίγει το WhatsApp ή το email σου με έτοιμο μήνυμα. Τίποτα δεν στέλνεται μέχρι να πατήσεις αποστολή εκεί.','There is no server: the form opens your WhatsApp or email with a ready message. Nothing is sent until you press send there.')}</p>
+<div class="btns"><button class="btn gold" type="submit"><span class="bl">{t('Ζήτησε δωρεάν demo','Request a free demo')}</span>{ARROW}</button></div>
+<p class="small">{t('Δεν υπάρχει server: η φόρμα ανοίγει το email σου με έτοιμο μήνυμα. Τίποτα δεν στέλνεται μέχρι να πατήσεις αποστολή εκεί.','There is no server: the form opens your email app with a ready message. Nothing is sent until you press send there.')}</p>
 </form>'''
 
     def frame(s, inner, vt=''):   # vt: view-transition name shared by the home preview and its case-study preview
@@ -487,7 +487,7 @@ class Page:
 </div></section>
 <section class="sec dark" id="contact" aria-labelledby="cth"><div class="wrap"><div class="fr closing">{LOGO}<div class="contact">
 <div class="rv"><p class="eyebrow">08 — {t('Επικοινωνία','Contact')}</p><h2 class="h2" id="cth">{t('Δες πώς θα φαινόταν το δικό σου site.','See how your own site would look.')}</h2><p class="lead" style="margin-top:20px">{t('Το δωρεάν demo έρχεται πριν από οποιαδήποτε πληρωμή. Δεν σου αρέσει; Δεν πληρώνεις τίποτα.','The free demo comes before any payment. Do not like it? You pay nothing.')}</p>
-<div class="ways"><a href="{DM}" target="_blank" rel="noopener"><span>Instagram DM</span><span>@athens.digitalframe</span></a><a href="https://wa.me/{WA}" target="_blank" rel="noopener"><span>WhatsApp</span><span>+30 698 186 2732</span></a><a href="mailto:{MAIL}"><span>Email</span><span>{MAIL}</span></a></div></div>
+<div class="ways"><a href="{DM}" target="_blank" rel="noopener"><span>Instagram DM</span><span>@athens.digitalframe</span></a><a href="mailto:{MAIL}"><span>Email</span><span>{MAIL}</span></a></div></div>
 <div class="rv d1">{s.form()}</div>
 </div><i class="mk a"></i><i class="mk b"></i><i class="mk c"></i><i class="mk d"></i></div></div></section>
 '''
@@ -600,8 +600,8 @@ class Page:
         t = s.t; url = '/privacy.html'
         parts = [
             (t('Ποιοι είμαστε', 'Who we are'), t(f'Η Athens Digital Frame είναι ένα μικρό ψηφιακό στούντιο στην Αθήνα. Για οτιδήποτε αφορά τα δεδομένα σου, γράψε μας στο <a href="mailto:{MAIL}">{MAIL}</a>.', f'Athens Digital Frame is a small digital studio in Athens, Greece. For anything about your data, write to <a href="mailto:{MAIL}">{MAIL}</a>.')),
-            (t('Η φόρμα επικοινωνίας', 'The contact form'), t('Η φόρμα δεν στέλνει τίποτα σε εμάς ή σε κάποιον server. Όταν πατάς το κουμπί, ανοίγει το WhatsApp ή η εφαρμογή email σου με έτοιμο μήνυμα. Το λαμβάνουμε μόνο αν πατήσεις αποστολή εκεί. Από εκείνο το σημείο, το μήνυμα το διαχειρίζεται το WhatsApp ή ο πάροχος email σου με τους δικούς του όρους.', 'The form does not send anything to us or to a server. When you press the button, it opens WhatsApp or your email app with a prepared message. We receive it only if you press send there. From that point the message is handled by WhatsApp or your email provider under their own terms.')),
-            (t('Τα μηνύματα που μας στέλνεις', 'Messages you send us'), t('Αν επικοινωνήσεις μαζί μας με Instagram, WhatsApp, τηλέφωνο ή email, χρησιμοποιούμε όσα μας γράφεις μόνο για να σου απαντήσουμε και να ετοιμάσουμε το demo ή το project σου. Δεν τα πουλάμε και δεν τα δίνουμε σε τρίτους για διαφήμιση.', 'If you contact us by Instagram, WhatsApp, phone or email, we use what you tell us only to reply and to prepare your demo or project. We do not sell it or pass it to anyone for advertising.')),
+            (t('Η φόρμα επικοινωνίας', 'The contact form'), t('Η φόρμα δεν στέλνει τίποτα σε εμάς ή σε κάποιον server. Όταν πατάς το κουμπί, ανοίγει η εφαρμογή email σου με έτοιμο μήνυμα. Το λαμβάνουμε μόνο αν πατήσεις αποστολή εκεί. Από εκείνο το σημείο, το μήνυμα το διαχειρίζεται ο πάροχος email σου με τους δικούς του όρους.', 'The form does not send anything to us or to a server. When you press the button, it opens your email app with a prepared message. We receive it only if you press send there. From that point the message is handled by your email provider under their own terms.')),
+            (t('Τα μηνύματα που μας στέλνεις', 'Messages you send us'), t('Αν επικοινωνήσεις μαζί μας με Instagram, τηλέφωνο ή email, χρησιμοποιούμε όσα μας γράφεις μόνο για να σου απαντήσουμε και να ετοιμάσουμε το demo ή το project σου. Δεν τα πουλάμε και δεν τα δίνουμε σε τρίτους για διαφήμιση.', 'If you contact us by Instagram, phone or email, we use what you tell us only to reply and to prepare your demo or project. We do not sell it or pass it to anyone for advertising.')),
             (t('Φιλοξενία', 'Hosting'), t('Το site φιλοξενείται στη Vercel. Όπως κάθε πάροχος φιλοξενίας, επεξεργάζεται τεχνικά δεδομένα του αιτήματος, όπως τη διεύθυνση IP σου, για να σου παραδώσει τις σελίδες.', 'The site is hosted by Vercel. Like any web host, it processes technical request data such as your IP address in order to deliver the pages.')),
             ('Cookies', t('Το site δεν τοποθετεί cookies, γι’ αυτό δεν υπάρχει banner για cookies.', 'This site does not set cookies, which is why there is no cookie banner.')),
             (t('Τα concept demos', 'The concept demos'), t('Τα τρία concept sites (Olivane Estate, Arclines Freight, ENUMA ELISH) φορτώνουν τις γραμματοσειρές τους από το Google Fonts, οπότε ο browser σου συνδέεται με την Google όταν τα ανοίγεις. Οι φόρμες τους είναι επιδείξεις και δεν στέλνουν τίποτα. Το καλάθι του ENUMA ELISH αποθηκεύεται μόνο στον browser σου (local storage) και δεν αποστέλλεται πουθενά.', 'The three concept sites (Olivane Estate, Arclines Freight, ENUMA ELISH) load their fonts from Google Fonts, so your browser connects to Google when you open them. Their forms are demonstrations and send nothing. The ENUMA ELISH bag is kept only in your browser (local storage) and is never sent anywhere.')),
@@ -676,7 +676,7 @@ class Page:
     def guarantee(s):
         t = s.t
         return f'''<section class="sec dark" id="contact"><div class="wrap contact"><div><p class="eyebrow">{t('Εγγύηση','Guarantee')}</p><h2 class="h2" style="max-width:14ch">{t('Δεν σου αρέσει το demo; <em>Δεν πληρώνεις τίποτα.</em>','Do not like the demo? <em>You pay nothing.</em>')}</h2><p class="lead" style="margin-top:20px">{t('Θες να δεις πώς θα φαίνεται η δική σου; Στείλε μας μήνυμα και φτιάχνουμε δωρεάν demo.','Want to see how yours would look? Message us and we build a free demo.')}</p>
-<div class="ways"><a href="{DM}" target="_blank" rel="noopener"><span>Instagram DM</span><span>@athens.digitalframe</span></a><a href="mailto:{MAIL}"><span>Email</span><span>{MAIL}</span></a><a href="https://wa.me/{WA}" target="_blank" rel="noopener"><span>WhatsApp</span><span>+30 698 186 2732</span></a></div></div>
+<div class="ways"><a href="{DM}" target="_blank" rel="noopener"><span>Instagram DM</span><span>@athens.digitalframe</span></a><a href="mailto:{MAIL}"><span>Email</span><span>{MAIL}</span></a></div></div>
 <div>{s.form()}</div></div></section>'''
 
     def build_prices(s):

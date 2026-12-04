@@ -25,16 +25,16 @@ function anim(){sq=false;var p=panels.filter(function(x){return !x.hidden})[0],s
  s.style.setProperty('--p',k.toFixed(3));[].forEach.call(s.children,function(l,n,a){l.classList.toggle('on',k>=n/(a.length-1)-.001)})}
 addEventListener('scroll',function(){if(!sq){sq=true;requestAnimationFrame(anim)}},{passive:true});
 anim();
-/* contact form: honest hand-off to WhatsApp / email (no backend) */
+/* contact form: honest hand-off to email (no backend) */
 var f=d.getElementById('leadform');
-if(f){var WA='306981862732',MAIL='athens.digitalframe@gmail.com';
+if(f){var MAIL='athens.digitalframe@gmail.com';
  var T=EN?{n:'Please add your full name.',b:'Please add your business name.',c:'Please enter a valid email address.',p:'Please enter a valid phone number (at least 8 digits).',busy:'Preparing…',sendLbl:f.querySelector('[type=submit]').textContent,
-  okwa:'WhatsApp opened with your message. Press send there: we receive nothing until you do.',okml:'Your email app opened with your message. Press send there: we receive nothing until you do.',
-  block:'Your browser blocked the window. Open WhatsApp manually:',fix:'Please fix the highlighted fields.',hi:'Hello! I would like a free demo.',nm:'Name',bz:'Business',ct:'Category',pm:'Preferred contact',nt:'Note',call:'Phone call',subj:'Free demo request'}
+  okml:'Your email app opened with your message. Press send there: we receive nothing until you do.',
+  fix:'Please fix the highlighted fields.',hi:'Hello! I would like a free demo.',nm:'Name',bz:'Business',ct:'Category',pm:'Preferred contact',nt:'Note',call:'Phone call',subj:'Free demo request'}
  :{n:'Γράψε το ονοματεπώνυμό σου.',b:'Γράψε το όνομα της επιχείρησής σου.',c:'Γράψε ένα έγκυρο email.',p:'Γράψε ένα έγκυρο τηλέφωνο (τουλάχιστον 8 ψηφία).',busy:'Ετοιμάζεται…',sendLbl:f.querySelector('[type=submit]').textContent,
-  okwa:'Άνοιξε το WhatsApp με το μήνυμά σου. Πάτα αποστολή εκεί: δεν λαμβάνουμε τίποτα μέχρι να το κάνεις.',okml:'Άνοιξε η εφαρμογή email με το μήνυμά σου. Πάτα αποστολή εκεί: δεν λαμβάνουμε τίποτα μέχρι να το κάνεις.',
-  block:'Ο browser μπλόκαρε το παράθυρο. Άνοιξε το WhatsApp χειροκίνητα:',fix:'Διόρθωσε τα επισημασμένα πεδία.',hi:'Γεια σας! Θέλω ένα δωρεάν demo.',nm:'Όνομα',bz:'Επιχείρηση',ct:'Κατηγορία',pm:'Προτιμώμενη επικοινωνία',nt:'Σημείωση',call:'Τηλεφωνική κλήση',subj:'Αίτημα για δωρεάν demo'};
- var st=f.querySelector('.status'),btn=f.querySelector('[type=submit]'),lbl=btn.querySelector('.bl')||btn,mail=d.getElementById('lf-mail');
+  okml:'Άνοιξε η εφαρμογή email με το μήνυμά σου. Πάτα αποστολή εκεί: δεν λαμβάνουμε τίποτα μέχρι να το κάνεις.',
+  fix:'Διόρθωσε τα επισημασμένα πεδία.',hi:'Γεια σας! Θέλω ένα δωρεάν demo.',nm:'Όνομα',bz:'Επιχείρηση',ct:'Κατηγορία',pm:'Προτιμώμενη επικοινωνία',nt:'Σημείωση',call:'Τηλεφωνική κλήση',subj:'Αίτημα για δωρεάν demo'};
+ var st=f.querySelector('.status'),btn=f.querySelector('[type=submit]'),lbl=btn.querySelector('.bl')||btn;
  var $=function(id){return d.getElementById(id)};
  function method(){return f.querySelector('input[name=m]:checked').value}
  f.addEventListener('change',function(e){if(e.target.name==='m'){var v=method(),c=$('lf-c');c.type=v==='email'?'email':'tel';c.setAttribute('inputmode',v==='email'?'email':'tel');c.autocomplete=v==='email'?'email':'tel';
@@ -46,16 +46,13 @@ if(f){var WA='306981862732',MAIL='athens.digitalframe@gmail.com';
   ok=setE('lf-c',v==='email'?(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)?'':T.c):(c.replace(/\D/g,'').length<8?T.p:''))&ok;
   if(!ok){st.hidden=false;st.className='status bad';st.textContent=T.fix;var bad=f.querySelector('[aria-invalid=true]');if(bad)bad.focus()}return ok}
  function msg(){var v=method(),cat=$('lf-k').value,note=$('lf-d').value.trim();
-  return T.hi+'\n'+T.nm+': '+$('lf-n').value.trim()+'\n'+T.bz+': '+$('lf-b').value.trim()+(cat?'\n'+T.ct+': '+cat:'')+'\n'+T.pm+': '+(v==='phone'?T.call:v==='email'?'Email':'WhatsApp')+' ('+$('lf-c').value.trim()+')'+(note?'\n'+T.nt+': '+note:'')}
+  return T.hi+'\n'+T.nm+': '+$('lf-n').value.trim()+'\n'+T.bz+': '+$('lf-b').value.trim()+(cat?'\n'+T.ct+': '+cat:'')+'\n'+T.pm+': '+(v==='phone'?T.call:'Email')+' ('+$('lf-c').value.trim()+')'+(note?'\n'+T.nt+': '+note:'')}
  function ev(n){if(window.va){try{window.va('event',{name:n})}catch(x){}}}
- function go(kind){if(!val())return;btn.disabled=true;btn.setAttribute('aria-busy','true');lbl.textContent=T.busy;st.hidden=true;
+ function go(){if(!val())return;btn.disabled=true;btn.setAttribute('aria-busy','true');lbl.textContent=T.busy;st.hidden=true;
   var m=msg();setTimeout(function(){
-   if(kind==='mail'){ev('form_email');location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(m);st.className='status';st.textContent=T.okml;st.hidden=false}
-   else{ev('form_whatsapp');var u='https://wa.me/'+WA+'?text='+encodeURIComponent(m),w=window.open(u,'_blank');if(w){try{w.opener=null}catch(x){}}
-    if(!w){st.className='status bad';st.textContent=T.block+' ';var a=d.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent='wa.me/'+WA;st.appendChild(a)}else{st.className='status';st.textContent=T.okwa}st.hidden=false}
+   ev('form_email');location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(T.subj)+'&body='+encodeURIComponent(m);st.className='status';st.textContent=T.okml;st.hidden=false
    btn.disabled=false;btn.removeAttribute('aria-busy');lbl.textContent=T.sendLbl},250)}
- f.addEventListener('submit',function(e){e.preventDefault();go(method()==='email'?'mail':'wa')});
- if(mail)mail.addEventListener('click',function(){go('mail')});
+ f.addEventListener('submit',function(e){e.preventDefault();go()});
  /* industries page: a demo button fills category and note; a note the visitor wrote is never overwritten */
  var last='';d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ind]');if(!a)return;var k=$('lf-k'),n=$('lf-d');
   if(k)k.selectedIndex=+a.getAttribute('data-cat')+1;if(n&&(!n.value.trim()||n.value===last)){n.value=last=a.getAttribute('data-ind')}});
